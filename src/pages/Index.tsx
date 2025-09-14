@@ -1,13 +1,35 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import Layout from "@/components/Layout";
+import Composer from "@/components/Composer";
+import Inbox from "@/components/Inbox";
+import KeyManager from "@/components/KeyManager";
+import Settings from "@/components/Settings";
+import DemoNotice from "@/components/DemoNotice";
 
 const Index = () => {
+  const [currentPage, setCurrentPage] = useState("demo");
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case "demo":
+        return <DemoNotice />;
+      case "compose":
+        return <Composer />;
+      case "inbox":
+        return <Inbox />;
+      case "keys":
+        return <KeyManager />;
+      case "settings":
+        return <Settings />;
+      default:
+        return <DemoNotice />;
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <Layout currentPage={currentPage} onPageChange={setCurrentPage}>
+      {renderPage()}
+    </Layout>
   );
 };
 
